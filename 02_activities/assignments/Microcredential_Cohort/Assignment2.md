@@ -57,7 +57,19 @@ The store wants to keep customer addresses. Propose two architectures for the CU
 **HINT:** search type 1 vs type 2 slowly changing dimensions. 
 
 ```
-Your answer...
+Answer : 
+
+Type 1 - Overwrite :
+
+Columns : customer_id (FK), address, city, province, postal_codem country
+One row per customer. A new address will replaces the old one and will not preserve the history.
+
+Type 2 - Retain Changes :
+
+Columns: address_id (PK), customer_id (FK), address_line, city, province, postal_code, country, effective_start_date, effective_end_date, is_current
+A change closes the old row by setting its end date and changing the is_current to 0. It then inserts a new row. Full history is Kept.
+
+
 ```
 
 ***
